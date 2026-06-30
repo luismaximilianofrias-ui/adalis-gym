@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adalis GYM | Centro de Entrenamiento</title>
+<meta name="description" content="Adalis GYM — Centro de entrenamiento. Evaluamos, entrenamos y recuperamos. Para atletas, principiantes y rehabilitación de lesiones con tecnología de alto rendimiento." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --blue:#0d4ec0;          /* azul del logo */
+    --blue-deep:#0a2f73;     /* azul profundo */
+    --blue-night:#061b44;    /* fondo oscuro */
+    --blue-soft:#eaf1fc;     /* azul muy claro */
+    --accent:#2f80ff;        /* azul brillante / detalle */
+    --white:#ffffff;
+    --ink:#0c1730;           /* texto principal */
+    --muted:#5a6b86;         /* texto secundario */
+    --line:#e3e9f3;
+    --radius:18px;
+    --shadow:0 18px 50px -20px rgba(10,47,115,.35);
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand{font-family:'Montserrat',sans-serif;line-height:1.1;letter-spacing:-.02em}
+  a{text-decoration:none;color:inherit}
+  img,svg{display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-family:'Montserrat';font-weight:700;font-size:.78rem;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--blue);display:inline-block;margin-bottom:14px
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;font-family:'Montserrat';font-weight:700;
+    font-size:.95rem;padding:14px 26px;border-radius:999px;cursor:pointer;border:2px solid transparent;
+    transition:.25s ease;white-space:nowrap
+  }
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 12px 30px -12px rgba(13,78,192,.7)}
+  .btn-primary:hover{background:var(--blue-deep);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{transform:translateY(-2px)}
+
+  /* ---------- NAV ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo-lockup{display:flex;align-items:center;gap:12px}
+  .logo-lockup .mark{width:46px;height:46px}
+  .logo-lockup .name{font-family:'Montserrat';font-weight:800;font-size:1.15rem;letter-spacing:.02em}
+  .logo-lockup .name span{color:var(--blue)}
+  .logo-lockup small{display:block;font-family:'Inter';font-weight:500;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:1px}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{font-weight:500;font-size:.95rem;color:var(--ink);transition:.2s}
+  .nav-links a:hover{color:var(--blue)}
+  .nav-cta{display:flex;gap:12px;align-items:center}
+  .burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px}
+  .burger span{width:26px;height:2.5px;background:var(--ink);border-radius:2px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;color:#fff;overflow:hidden;
+    background:
+      radial-gradient(1100px 600px at 78% -10%, rgba(47,128,255,.45), transparent 60%),
+      linear-gradient(160deg,var(--blue-deep) 0%,var(--blue-night) 70%)}
+  .hero::after{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+    background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;
+    align-items:center;padding-top:70px;padding-bottom:90px}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:900}
+  .hero h1 .accent{color:#7fb0ff}
+  .hero p.lead{font-size:1.15rem;color:#c7d4ec;margin:22px 0 32px;max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:34px;margin-top:46px;flex-wrap:wrap}
+  .hero-stats .num{font-family:'Montserrat';font-weight:800;font-size:1.9rem}
+  .hero-stats small{color:#9fb3d6;font-size:.82rem;letter-spacing:.04em}
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .hero-ring{width:min(420px,90%);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 50% 40%,rgba(47,128,255,.35),rgba(6,27,68,.2));
+    border:1px solid rgba(127,176,255,.25);box-shadow:inset 0 0 80px rgba(47,128,255,.25)}
+  .hero-ring .mark{width:58%;filter:drop-shadow(0 20px 40px rgba(0,0,0,.4))}
+  .float-tag{position:absolute;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;
+    padding:11px 16px;font-size:.84rem;font-weight:600;box-shadow:var(--shadow);display:flex;align-items:center;gap:9px}
+  .float-tag i{width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block}
+  .float-tag.t1{top:8%;left:-2%}
+  .float-tag.t2{bottom:12%;right:-4%}
+  .float-tag.t3{bottom:-2%;left:14%}
+
+  /* ---------- MARQUEE ---------- */
+  .strip{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0}
+  .strip .track{display:flex;gap:60px;white-space:nowrap;animation:slide 26s linear infinite;font-family:'Montserrat';font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.9rem}
+  .strip .track span{color:#7fb0ff}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION BASE ---------- */
+  section.block{padding:96px 0}
+  .section-head{max-width:640px;margin-bottom:54px}
+  .section-head h2{font-size:clamp(1.9rem,3.6vw,2.8rem);font-weight:800}
+  .section-head p{color:var(--muted);font-size:1.07rem;margin-top:14px}
+  .center{margin-left:auto;margin-right:auto;text-align:center}
+
+  /* ---------- PARA QUIÉN ---------- */
+  .audience{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .aud-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.25s}
+  .aud-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+  .aud-card .ic{width:54px;height:54px;border-radius:14px;background:var(--blue-soft);display:flex;align-items:center;justify-content:center;color:var(--blue);margin-bottom:18px}
+  .aud-card h3{font-size:1.25rem;margin-bottom:8px}
+  .aud-card p{color:var(--muted);font-size:.96rem}
+
+  /* ---------- SERVICIOS ---------- */
+  .services{background:var(--blue-soft)}
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .svc{background:#fff;border-radius:var(--radius);padding:30px;position:relative;overflow:hidden;border:1px solid var(--line);transition:.25s}
+  .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .svc .ic{width:50px;height:50px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .svc h3{font-size:1.18rem;margin-bottom:8px}
+  .svc p{color:var(--muted);font-size:.95rem}
+  .svc .no{position:absolute;top:18px;right:22px;font-family:'Montserrat';font-weight:800;font-size:1rem;color:var(--line)}
+
+  /* ---------- TECNOLOGÍA (split) ---------- */
+  .tech .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .tech-visual{background:linear-gradient(160deg,var(--blue-deep),var(--blue-night));border-radius:26px;padding:46px;color:#fff;position:relative;overflow:hidden;min-height:360px;display:flex;flex-direction:column;justify-content:center}
+  .tech-visual::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;opacity:.6}
+  .tech-visual .mark{width:120px;margin-bottom:24px;position:relative}
+  .tech-list{list-style:none;display:flex;flex-direction:column;gap:18px}
+  .tech-list li{display:flex;gap:14px;align-items:flex-start}
+  .tech-list .chk{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;margin-top:2px}
+  .tech-list h3{font-size:1.1rem}
+  .tech-list p{color:var(--muted);font-size:.94rem}
+
+  /* ---------- HORARIOS ---------- */
+  .hours-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:stretch}
+  .hours-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .hours-row{display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid var(--line)}
+  .hours-row:last-child{border-bottom:0}
+  .hours-row .day{font-family:'Montserrat';font-weight:700}
+  .hours-row .time{color:var(--muted)}
+  .hours-row.closed .time{color:#c2542f}
+  .plan-card{background:linear-gradient(160deg,var(--blue),var(--blue-deep));color:#fff;border-radius:var(--radius);padding:34px;display:flex;flex-direction:column;justify-content:center}
+  .plan-card h3{font-size:1.5rem;margin-bottom:10px}
+  .plan-card p{color:#d3e0f7;margin-bottom:22px}
+
+  /* ---------- CONTACTO ---------- */
+  .contact{background:var(--blue-night);color:#fff}
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .contact h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:800}
+  .contact p.lead{color:#aebfe0;margin:16px 0 30px;max-width:440px}
+  .contact-item{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+  .contact-item .ic{width:46px;height:46px;border-radius:12px;background:rgba(127,176,255,.14);display:flex;align-items:center;justify-content:center;color:#7fb0ff;flex:0 0 auto}
+  .contact-item small{display:block;color:#8ea3c9;font-size:.8rem}
+  .contact-item strong{font-weight:600}
+  form{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px}
+  form label{display:block;font-size:.85rem;color:#bccbe6;margin:0 0 6px}
+  form input,form textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 15px;color:#fff;font-family:inherit;font-size:.95rem;margin-bottom:16px;transition:.2s}
+  form input:focus,form textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.1)}
+  form input::placeholder,form textarea::placeholder{color:#7d8eaf}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#040f28;color:#9fb0cf;padding:50px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px;flex-wrap:wrap;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot-social{display:flex;gap:12px}
+  .foot-social a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;color:#cfe;transition:.2s}
+  .foot-social a:hover{background:var(--blue);color:#fff}
+  .foot-bottom{padding-top:24px;font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* ---------- GALERÍA ---------- */
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:16px}
+  .ph{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,var(--blue-deep),var(--blue-night));
+    display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--line)}
+  .ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:20px 20px;opacity:.6}
+  .ph .ph-ic{position:relative;z-index:2;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px}
+  .ph .ph-ic span{font-size:.78rem;font-weight:600;letter-spacing:.02em}
+  .ph:hover{transform:scale(1.015)}
+  .ph.tall{grid-row:span 2}
+  .ph.wide{grid-column:span 2}
+  .gallery-note{margin-top:22px;font-size:.9rem;color:var(--muted);text-align:center}
+
+  /* ---------- TESTIMONIOS ---------- */
+  .testi{background:var(--blue-night);color:#fff}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .testi-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+  .stars{color:#ffc14d;margin-bottom:14px;font-size:1rem;letter-spacing:2px}
+  .testi-card p{color:#d6e0f3;font-size:1rem;font-style:italic;flex:1}
+  .testi-person{display:flex;align-items:center;gap:13px;margin-top:22px}
+  .testi-person .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,var(--accent),var(--blue));display:flex;align-items:center;justify-content:center;font-family:'Montserrat';font-weight:800;color:#fff;flex:0 0 auto}
+  .testi-person strong{display:block;font-weight:600}
+  .testi-person small{color:#8ea3c9}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:920px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:50px}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .hero-cta,.hero-stats{justify-content:center}
+    .hero-visual{margin-top:20px}
+    .audience,.svc-grid{grid-template-columns:1fr 1fr}
+    .tech .wrap,.hours-grid,.contact .wrap{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:18px;border-bottom:1px solid var(--line)}
+    .burger{display:flex}
+    .nav-cta .btn-primary{display:none}
+  }
+  @media(max-width:560px){
+    .audience,.svc-grid{grid-template-columns:1fr}
+    section.block{padding:70px 0}
+    .float-tag{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGO SVG (reusable) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="adalis-mark" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50" fill="#0d4ec0"/>
+    <!-- barra izquierda -->
+    <rect x="9"  y="44" width="5"  height="12" rx="2" fill="#fff"/>
+    <rect x="16" y="40" width="6"  height="20" rx="2" fill="#fff"/>
+    <!-- barra derecha -->
+    <rect x="86" y="44" width="5"  height="12" rx="2" fill="#fff"/>
+    <rect x="78" y="40" width="6"  height="20" rx="2" fill="#fff"/>
+    <!-- barra central -->
+    <rect x="24" y="47" width="52" height="6" rx="3" fill="#fff"/>
+    <!-- A (flecha) -->
+    <path d="M50 26 L66 60 L58 60 L50 42 L42 60 L34 60 Z" fill="#fff"/>
+  </symbol>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo-lockup" href="#top">
+        <svg class="mark" viewBox="0 0 100 100"><use href="#adalis-mark"/></svg>
+        <span class="name">ADALIS <span>GYM</span><small>Centro de Entrenamiento</small></span>
+      </a>
+      <div class="nav-links" id="navlinks">
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#testimonios">Opiniones</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#contacto" class="btn btn-primary">Reservá tu evaluación</a>
+        <button class="burger" id="burger" aria-label="Menú"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#7fb0ff">Evaluamos · Entrenamos · Recuperamos</span>
+      <h1>Entrená con <span class="accent">ciencia</span>,<br/>no con suerte.</h1>
+      <p class="lead">Centro de entrenamiento para atletas, principiantes y rehabilitación de lesiones. Combinamos evaluación profesional y tecnología de alto rendimiento para llevarte al siguiente nivel.</p>
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Reservá tu evaluación →</a>
+        <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="num">1.000+</div><small>Comunidad activa</small></div>
+        <div><div class="num">3</div><small>Pilares: evaluar · entrenar · recuperar</small></div>
+        <div><div class="num">100%</div><small>Planes personalizados</small></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-ring">
+        <svg class="mark" viewBox="0 0 100 100"><use href="#adalis-mark"/></svg>
+      </div>
+      <div class="float-tag t1"><i></i> Evaluación inicial</div>
+      <div class="float-tag t2"><i></i> Presoterapia</div>
+      <div class="float-tag t3"><i></i> Plan personalizado</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="strip">
+  <div class="track">
+    <div>Fuerza <span>•</span> Movilidad <span>•</span> Hipertrofia <span>•</span> Rehabilitación <span>•</span> Rendimiento <span>•</span> Recuperación <span>•</span> Acondicionamiento <span>•</span> Fuerza <span>•</span> Movilidad <span>•</span> Hipertrofia <span>•</span> Rehabilitación <span>•</span> Rendimiento <span>•</span> Recuperación <span>•</span> Acondicionamiento <span>•</span></div>
+  </div>
+</div>
+
+<!-- ============ NOSOTROS / PARA QUIÉN ============ -->
+<section class="block" id="nosotros">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Para quién es</span>
+      <h2>Un mismo lugar, para cada objetivo</h2>
+      <p>No importa tu punto de partida. Diseñamos el camino según tu cuerpo, tu historia y tu meta.</p>
+    </div>
+    <div class="audience">
+      <div class="aud-card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9h12M6 15h12M4 9v6M20 9v6M2 11v2M22 11v2"/></svg></div>
+        <h3>Atletas</h3>
+        <p>Llevá tu rendimiento al límite con planificación deportiva, fuerza y prevención de lesiones.</p>
+      </div>
+      <div class="aud-card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 22a7 7 0 0 0 7-7c0-4-7-10-7-10S5 11 5 15a7 7 0 0 0 7 7z"/></svg></div>
+        <h3>Principiantes</h3>
+        <p>¿Arrancás de cero? Te acompañamos paso a paso con técnica correcta y progresión segura.</p>
+      </div>
+      <div class="aud-card reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg></div>
+        <h3>Lesiones</h3>
+        <p>Recuperación y readaptación física para que vuelvas a moverte sin dolor y con confianza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="block services" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Servicios</span>
+      <h2>Todo lo que necesitás para progresar</h2>
+      <p>Entrenamiento, evaluación y recuperación bajo un mismo techo.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><span class="no">01</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5l11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l5 5M14 21l-5-5"/></svg></div><h3>Entrenamiento personalizado</h3><p>Rutinas diseñadas según tu nivel y objetivo, con seguimiento profesional constante.</p></div>
+      <div class="svc reveal"><span class="no">02</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Evaluación física</h3><p>Medimos tu punto de partida para planificar con datos, no con suposiciones.</p></div>
+      <div class="svc reveal"><span class="no">03</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Recuperación y readaptación</h3><p>Protocolos para volver de una lesión más fuerte y reducir el riesgo de recaída.</p></div>
+      <div class="svc reveal"><span class="no">04</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div><h3>Presoterapia</h3><p>Tecnología de compresión para mejorar la circulación y acelerar la recuperación muscular.</p></div>
+      <div class="svc reveal"><span class="no">05</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0zM12 8v4l3 2"/></svg></div><h3>Acondicionamiento</h3><p>Mejorá tu resistencia, movilidad y fuerza con planes de progresión inteligente.</p></div>
+      <div class="svc reveal"><span class="no">06</span><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Acompañamiento integral</h3><p>Un equipo que te guía en cada etapa: del primer día a tu mejor versión.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECNOLOGÍA ============ -->
+<section class="block tech" id="tecnologia">
+  <div class="wrap">
+    <div class="tech-visual reveal">
+      <svg class="mark" viewBox="0 0 100 100"><use href="#adalis-mark"/></svg>
+      <h2 style="font-size:1.8rem;font-weight:800;position:relative">Tecnología de<br/>alto rendimiento</h2>
+      <p style="color:#bccbe6;margin-top:12px;position:relative">Equipamiento moderno al servicio de tu progreso y tu recuperación.</p>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Diferencial</span>
+      <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;margin-bottom:26px">El método Adalis</h2>
+      <ul class="tech-list">
+        <li><span class="chk">✓</span><div><h3>Evaluamos</h3><p>Diagnóstico inicial para conocer tu estado físico real y definir objetivos medibles.</p></div></li>
+        <li><span class="chk">✓</span><div><h3>Entrenamos</h3><p>Planificación personalizada con técnica, progresión y seguimiento profesional.</p></div></li>
+        <li><span class="chk">✓</span><div><h3>Recuperamos</h3><p>Presoterapia y readaptación para que tu cuerpo rinda y se recupere mejor.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERÍA ============ -->
+<section class="block" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galería</span>
+      <h2>Conocé nuestro espacio</h2>
+      <p>Equipamiento moderno, ambiente cuidado y todo pensado para que entrenes cómodo.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="ph wide tall reveal"><div class="ph-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Sala de entrenamiento</span></div></div>
+      <div class="ph reveal"><div class="ph-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6.5 6.5l11 11M3 3l1 1M20 20l1 1M2 6l4-4M18 22l4-4"/></svg><span>Zona de peso libre</span></div></div>
+      <div class="ph reveal"><div class="ph-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Área funcional</span></div></div>
+      <div class="ph reveal"><div class="ph-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h4l2 5 4-12 2 7h6"/></svg><span>Presoterapia</span></div></div>
+      <div class="ph wide reveal"><div class="ph-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Recepción</span></div></div>
+    </div>
+    <p class="gallery-note">📸 Reemplazá estos espacios por fotos reales del gimnasio en la versión final.</p>
+  </div>
+</section>
+
+<!-- ============ HORARIOS ============ -->
+<section class="block" id="horarios" style="background:var(--blue-soft)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Horarios</span>
+      <h2>Vení cuando mejor te quede</h2>
+      <p>Amplios horarios para que el entrenamiento se adapte a tu rutina. *Horarios de referencia — confirmar.</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hours-card reveal">
+        <div class="hours-row"><span class="day">Lunes a Viernes</span><span class="time">07:00 – 22:00</span></div>
+        <div class="hours-row"><span class="day">Sábados</span><span class="time">08:00 – 18:00</span></div>
+        <div class="hours-row"><span class="day">Domingos</span><span class="time">09:00 – 13:00</span></div>
+        <div class="hours-row closed"><span class="day">Feriados</span><span class="time">Consultar</span></div>
+      </div>
+      <div class="plan-card reveal">
+        <h3>Primera clase de evaluación</h3>
+        <p>Agendá tu evaluación inicial y diseñamos juntos tu plan de entrenamiento.</p>
+        <a href="#contacto" class="btn btn-ghost" style="border-color:rgba(255,255,255,.6)">Quiero reservar →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="block testi" id="testimonios">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto">
+      <span class="eyebrow" style="color:#7fb0ff">Testimonios</span>
+      <h2 style="color:#fff">Lo que dice nuestra comunidad</h2>
+      <p style="color:#aebfe0">Más de 1.000 personas confían en Adalis para entrenar y recuperarse.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Llegué después de una lesión de rodilla y me devolvieron la confianza para entrenar. El seguimiento es de otro nivel."</p>
+        <div class="testi-person"><div class="av">MG</div><div><strong>María G.</strong><small>Readaptación</small></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Nunca había pisado un gimnasio y me hicieron sentir cómodo desde el primer día. Ya veo resultados reales."</p>
+        <div class="testi-person"><div class="av">LF</div><div><strong>Lucas F.</strong><small>Principiante</small></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Entreno para competir y la planificación con evaluación marcó la diferencia en mi rendimiento. Totalmente recomendable."</p>
+        <div class="testi-person"><div class="av">SD</div><div><strong>Sofía D.</strong><small>Atleta</small></div></div>
+      </div>
+    </div>
+    <p class="gallery-note" style="color:#7d8eaf">💬 Testimonios de ejemplo — los cambiamos por reseñas reales cuando estén.</p>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="block contact" id="contacto">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow" style="color:#7fb0ff">Contacto</span>
+      <h2>Empezá tu cambio hoy</h2>
+      <p class="lead">Escribinos y reservá tu evaluación. Te respondemos a la brevedad.</p>
+      <div class="contact-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><small>Ubicación</small><strong>Ver en Google Maps</strong></div>
+      </div>
+      <div class="contact-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div>
+        <div><small>Instagram</small><strong>@adalis_gym</strong></div>
+      </div>
+      <div class="contact-item">
+        <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div><small>WhatsApp / Teléfono</small><strong>+54 — agregar número</strong></div>
+      </div>
+    </div>
+    <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('sent').style.display='block';">
+      <label>Nombre</label>
+      <input type="text" placeholder="Tu nombre" required />
+      <label>Teléfono / WhatsApp</label>
+      <input type="tel" placeholder="Tu número" required />
+      <label>¿Qué buscás?</label>
+      <textarea rows="3" placeholder="Ej: entrenar, recuperarme de una lesión, empezar de cero..."></textarea>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" type="submit">Enviar consulta</button>
+      <p id="sent" style="display:none;color:#7fb0ff;margin-top:14px;font-size:.9rem">¡Gracias! (Demo — conectar a WhatsApp/email en la versión final.)</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="logo-lockup" href="#top">
+        <svg class="mark" viewBox="0 0 100 100" style="width:46px;height:46px"><use href="#adalis-mark"/></svg>
+        <span class="name" style="color:#fff">ADALIS <span style="color:#7fb0ff">GYM</span><small style="color:#7d8eaf">Centro de Entrenamiento</small></span>
+      </a>
+      <div class="foot-social">
+        <a href="https://instagram.com/adalis_gym" target="_blank" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Adalis GYM · Centro de Entrenamiento. Todos los derechos reservados.</span>
+      <span>Evaluamos · Entrenamos · Recuperamos</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Menú móvil
+  const burger=document.getElementById('burger');
+  const links=document.getElementById('navlinks');
+  burger.addEventListener('click',()=>links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+  // Reveal on scroll
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.14});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
